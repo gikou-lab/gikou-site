@@ -5,13 +5,13 @@ allowBuilds:
   workerd: true
   sharp: false
 
-# Supply-chain hardening: cooldown on brand-new releases (EmDash exempt)
+# Supply-chain hardening: cooldown on brand-new releases
 # and no non-registry transitive sources. (No trustPolicy: no-downgrade --
 # it trips on upstream provenance regressions we don't control.)
+# EmDash も 24 時間待つ。ひな形（238eec2・2026-10-13）では emdash と @emdash-cms/* を
+# minimumReleaseAgeExclude で外してあったが、本番の D1 に移行を当てる部品こそ待つ側に置く。
+# 急ぎの直しを入れたい時は、その PR で 1 回だけ外し、入れたら戻す（2026-12-07）
 minimumReleaseAge: 1440
-minimumReleaseAgeExclude:
-  - emdash
-  - "@emdash-cms/*"
 blockExoticSubdeps: true
 
 # Security floors for transitive deps whose parents pin a vulnerable version
