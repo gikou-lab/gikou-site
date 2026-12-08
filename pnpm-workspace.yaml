@@ -15,7 +15,7 @@ minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
 # Security floors for transitive deps whose parents pin a vulnerable version
-# (emdash pins zod exactly; miniflare pins undici 7 exactly). Drop each line
+# (e.g. miniflare pins undici 7 exactly). Drop each line
 # once the parent ships the fixed version.
 overrides:
   # cross-spawn の Windows でのコマンド注入（GHSA-ghv9-86vm-4v8m・critical）。
@@ -33,7 +33,6 @@ overrides:
   # admin はこの指定をどこでも使っていない（既定は false）ので届かない。
   # check の pnpm audit --prod --audit-level high が落ちるので上げる（2026-12-05）
   "dompurify@<3.5.0": "^3.5.0"
-  "zod@<4.6.6": "^4.6.6"
   "undici@>=7 <7.30.1": "^7.30.1"
   "hono@<4.13.16": "^4.13.16"
   "@hono/node-server@>=2 <2.1.6": "^2.1.6"
