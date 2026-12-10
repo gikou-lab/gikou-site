@@ -46,7 +46,7 @@ jobs:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: production
     concurrency:
       group: deploy-production
@@ -67,7 +67,23 @@ jobs:
           key: astro-fonts-${{ hashFiles('astro.config.mjs') }}
       - run: pnpm build
       # 指紋は wrangler.jsonc の account_id と D1 の番号から決まる。違う D1 を指したら止まる
-      - run: >-
-          pnpm exec emdash migrate --from-config --wrangler-config wrangler.jsonc
-          --expected-target-fingerprint ac11fdb97c1541564e40d98d31f50f62b6eea9257068dd1500ba52d93bd3482d
+      # Cloudflare の API の回数の縛り（429）に当たったら、5 分半待って 1 回だけ打ち直す。
+      # 縛りを超えると、その後 5 分は全部の API が 429 になる
+      # （https://developers.cloudflare.com/fundamentals/api/reference/limits/）。
+      # 429 は届かなかった答えなので、打ち直してよい。応答が途中で切れた書き込みなど、
+      # ほかの失敗は打ち直さずに落とす（emdash が「先に emdash migrate --status」と言う物）
+      - name: emdash migrate
+        run: |
+          set -o pipefail
+          log="$RUNNER_TEMP/migrate.log"
+          migrate() {
+            pnpm exec emdash migrate --from-config --wrangler-config wrangler.jsonc \
+              --expected-target-fingerprint ac11fdb97c1541564e40d98d31f50f62b6eea9257068dd1500ba52d93bd3482d \
+              2>&1 | tee "$log"
+          }
+          migrate && exit 0
+          grep -q "HTTP status 429" "$log" || exit 1
+          echo "::warning::emdash migrate hit HTTP 429; retrying once after 330s"
+          sleep 330
+          migrate
       - run: pnpm exec wrangler deploy
