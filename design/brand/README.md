@@ -1,5 +1,7 @@
 # GIKOU 寄木ロゴ
 
+最初に [デザイン仕様書](../README.md) の配色と利用箇所を確認してください。[名刺の寸法と配置](../business-card/README.md) も参照できます。
+
 完成したロゴの原本は [六角形のロゴ](../../public/gikou-yosegi.svg) と [横長のロゴタイプ](../../public/gikou-type.svg) です。どちらも背景が透明で、文字もパスで描いています。サイトではそれぞれ `/gikou-yosegi.svg` と `/gikou-type.svg` を参照します。
 
 | 用途 | ファイル |

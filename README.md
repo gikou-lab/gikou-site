@@ -1,5 +1,7 @@
 # gikou-site
 
+[サイトと名刺のデザイン仕様書](design/README.md) ・ [ロゴ素材](design/brand/README.md) ・ [名刺の編集と印刷](design/business-card/README.md)
+
 GIKOU のホームページ（gikou.dev）。EmDash を Cloudflare Workers で動かす。
 
 - 看板（Issue・計画・人の手番）は非公開の `gikou-lab/gikou-site-board`。このリポジトリでは Issue を使わない
