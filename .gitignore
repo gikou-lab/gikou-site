@@ -30,3 +30,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# 名刺の個人情報・入稿ファイルはこの端末にだけ置く
+/design/business-card/private/

@@ -6,7 +6,8 @@ import type { PageContentBlock } from "../../../emdash-env";
 type HeroBlock = Extract<PageContentBlock, { _type: "marketing_hero" }>;
 type Props = BlockComponentProps<HeroBlock>;
 
-const { value } = Astro.props;
+const { value, index } = Astro.props;
+const isHome = Astro.url.pathname === "/" && index === 0;
 const { anchor_id, headline, subheadline, image, centered } = value;
 
 const primaryCta =
@@ -21,9 +22,10 @@ const secondaryCta =
 
 <section
 	id={anchor_id || undefined}
-	class:list={["hero", { "hero-centered": centered, "hero-with-image": !!image }]}
+	class:list={["hero", { "gikou-home": isHome, "hero-centered": centered, "hero-with-image": !!image }]}
 >
 	<div class="hero-content">
+		{isHome && headline === "GIKOU" && <span class="gikou-kanji" lang="ja">技巧</span>}
 		<h1 class="hero-headline">{headline}</h1>
 		{subheadline && <p class="hero-subheadline">{subheadline}</p>}
 		{(primaryCta || secondaryCta) && (
@@ -41,13 +43,13 @@ const secondaryCta =
 			</div>
 		)}
 	</div>
-		{image ? (
-			<div class="hero-image">
-				<Image image={image} class="hero-image-media" priority />
+	{image ? (
+		<div class="hero-image">
+			<Image image={image} class="hero-image-media" priority />
 		</div>
 	) : !centered && (
 		<div class="hero-visual" aria-hidden="true">
-			<img src="/hero-visual.svg" alt="" width="800" height="800" />
+			<img src="/gikou-yosegi.svg" alt="" width="320" height="290" fetchpriority="high" />
 		</div>
 	)}
 </section>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="97mm" height="61mm" viewBox="-3 -3 97 61">
+  <title>GIKOU 背景と帯</title>
+  <g id="card-paper" inkscape:groupmode="layer" inkscape:label="背景">
+    <rect x="-4" y="-4" width="99" height="63" fill="#F6EDDF" />
+  </g>
+  <g id="card-band" inkscape:groupmode="layer" inkscape:label="下帯">
+    <rect x="-4" y="41.42" width="99" height="17.58" fill="#F0DACE" />
+  </g>
+  <g id="card-rule" inkscape:groupmode="layer" inkscape:label="境界線">
+    <rect x="-4" y="41.42" width="99" height="0.42" fill="#BA7760" />
+  </g>
+</svg>

@@ -73,7 +73,7 @@ const isLoggedIn = !!Astro.locals.user;
 					}
 				</a>
 				<div class="nav-links">
-					{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+					{site.nav.map((item) => <a href={item.href} aria-current={Astro.url.pathname === item.href ? "page" : undefined}>{item.label}</a>)}
 				</div>
 				<div class="nav-actions">
 					{isLoggedIn && <a href="/_emdash/admin" class="nav-admin">管理画面</a>}
@@ -103,7 +103,7 @@ const isLoggedIn = !!Astro.locals.user;
 					{settings?.tagline && <p class="footer-tagline">{settings.tagline}</p>}
 				</div>
 				<div class="footer-links">
-					{site.footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
+					{site.footerNav.map((item) => <a href={item.href} aria-current={Astro.url.pathname === item.href ? "page" : undefined}>{item.label}</a>)}
 				</div>
 			</div>
 			<div class="footer-bottom">
