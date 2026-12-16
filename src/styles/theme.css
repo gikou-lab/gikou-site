@@ -1,42 +1,269 @@
-/*
-  theme.css -- GIKOU の値をひな形の変数に当てる層。tokens.css は書き換えない。
-
-  元：gikou-lab/gikou-marketing の press/src/styles/tokens.css（GIKOU Media Design Token・2026-10-05）。
-  gikou-folio の src/tokens.css も同じ値。右の `← --name` が元の変数名。
-  GIKOU の tokens は明るい地だけ（印刷前提）。暗い表示は作らず、青の単色で描く。
-*/
-
+/* GIKOU 寄木。Webサイトと名刺で共通の色を使う。 */
 :root {
 	color-scheme: light;
-
-	/* 色 */
-	--color-bg: #ffffff; /* ← --paper */
-	--color-text: #1a1c1f; /* ← --ink */
-	--color-muted: #3a3f47; /* ← --muted */
-	--color-border: #d9dce1; /* ← --line */
-	--color-surface: #f7f7f8; /* ← --canvas */
-	--color-brand: #164a94; /* ← --source-gikou-media-fg（--link も同じ値） */
-	--color-brand-strong: #164a94; /* ← --source-gikou-media-fg（元に濃い段は無い） */
-	--color-brand-soft: #7cb8f0; /* ← --source-gikou-media-light */
-	--color-accent: #164a94; /* ← --source-gikou-media-fg（青の単色にするため） */
-	--color-accent-soft: #7cb8f0; /* ← --source-gikou-media-light */
-	--color-danger: #dc2626; /* GIKOU の tokens に無い。ひな形の明るい側の値を固定し、OS が暗くても変わらないようにする */
-
-	/* グラデーションは使わず、青の単色 */
-	--gradient-brand: #164a94;
-	--gradient-brand-strong: #164a94;
-	--gradient-brand-soft: #e8f1fc; /* ← --source-gikou-media-bg */
-	--gradient-headline: #1a1c1f; /* ← --ink */
-
-	/* 書体と日本語の組み */
-	/* ← --font-sans（"IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", sans-serif）。
-	   astro.config.mjs の fonts が同じ並びで --font-ibm-plex-sans-jp を作る */
-	--font-body: var(--font-ibm-plex-sans-jp);
-	--font-heading: var(--font-body);
+	--font-body: var(--font-ibm-plex-sans-jp, "Hiragino Sans", "Noto Sans JP", sans-serif);
+	--font-heading: "Avenir Next", var(--font-body);
 	--font-weight-heading: 700;
-	--font-weight-display: 700; /* IBM Plex Sans JP の太字は 700 まで */
-	--leading-normal: 1.7; /* ← --leading */
-	--leading-relaxed: 1.7;
-	--tracking-tight: 0; /* 字間を詰めると仮名が読みにくい */
+	--font-weight-display: 700;
+	--leading-normal: 1.7;
+	--leading-relaxed: 1.9;
+	--tracking-tight: 0;
 	--tracking-snug: 0;
+	--color-success: #5a6741;
+	--color-warning: #895628;
+	--color-danger: #883f36;
+	--color-bg: #f6eddf;
+	--color-text: #674f41;
+	--color-muted: #674f41;
+	--color-surface: #f0dace;
+	--color-border: #d9bcaa;
+	--color-brand: #8a453a;
+	--color-brand-strong: #773c32;
+	--color-brand-soft: #e6b99e;
+	--color-accent: #a36355;
+	--color-accent-soft: #f0dace;
+	--color-on-brand: #fffbf5;
+	--color-brand-ring: #a36355;
+	--gradient-brand: var(--color-brand);
+	--gradient-brand-strong: var(--color-brand-strong);
+	--gradient-brand-soft: var(--color-accent-soft);
+	--gradient-headline: var(--color-text);
+	--gikou-gutter: clamp(24px, 7vw, 104px);
+	--wide-width: 1392px;
+}
+
+body:has(> .site-header) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+
+	& :is(.nav, .hero, .footer-content, .footer-bottom) {
+		padding-inline: var(--gikou-gutter);
+	}
+
+	& .nav {
+		min-height: 88px;
+		gap: 20px;
+		flex-wrap: nowrap;
+	}
+
+	& .nav:has(.nav-admin) { flex-wrap: wrap; }
+	& .nav-actions:empty { display: none; }
+
+	& .nav-links {
+		width: auto;
+		order: 0;
+		margin-left: auto;
+		gap: clamp(18px, 3vw, 48px);
+	}
+
+	& .nav-links a {
+		padding-block: 8px;
+		letter-spacing: .06em;
+		font-weight: 600;
+		border-bottom: 2px solid transparent;
+	}
+
+	& .nav-links a:is([aria-current="page"], :hover) {
+		color: var(--color-brand);
+		border-color: var(--color-accent);
+	}
+
+	& .site-logo:not(:has(img)), & .footer-logo:not(:has(img)) {
+		display: block;
+		width: clamp(106px, 11vw, 151px);
+		background: url("/gikou-type.svg") left center / contain no-repeat;
+		color: transparent;
+		user-select: none;
+	}
+
+	& main {
+		grid-template-columns: minmax(0, 1fr);
+		display: grid;
+		align-content: start;
+		flex: 1;
+		min-height: 0;
+	}
+
+	& main:has(.gikou-home, .not-found) { align-content: center; }
+
+	& :is(.page-title, .page-body, .page-pending) {
+		width: 100%;
+		max-width: 920px;
+		padding-inline: clamp(24px, 6vw, 54px);
+		overflow-wrap: anywhere;
+	}
+
+	& .page-title {
+		font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+		line-height: 1.45;
+		letter-spacing: .035em;
+		padding-block: clamp(44px, 8vw, 90px) 0;
+		margin-bottom: 32px;
+		text-wrap: balance;
+	}
+
+	& .page-title::before {
+		content: "";
+		display: block;
+		width: 44px;
+		height: 3px;
+		margin-bottom: 22px;
+		background: var(--color-accent);
+	}
+
+	& .page-body {
+		padding-bottom: clamp(52px, 9vw, 108px);
+		font-size: clamp(1rem, 1.5vw, 1.125rem);
+	}
+
+	& .page-body h2 {
+		color: var(--color-brand);
+		font-size: clamp(1.2rem, 2vw, 1.55rem);
+		line-height: 1.6;
+		letter-spacing: .02em;
+		margin: 2em 0 .7em;
+	}
+
+	& .page-body h2:first-child { margin-top: 0; }
+	& .page-body li { margin-block: .8em; }
+	& .page-body li::marker { color: var(--color-accent); }
+	& .page-body a { color: var(--color-brand); }
+	& .footer-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+	& .not-found-code { opacity: 1; }
+	& .not-found { padding-block: clamp(64px, 9vh, 120px); }
+	& .not-found h1 { font-size: clamp(1.3rem, 4vw, 2rem); }
+	& .hero:not(.hero-centered) {
+		grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+		gap: clamp(20px, 4vw, 68px);
+		padding-block: clamp(58px, 8vh, 112px);
+	}
+
+	& .hero-visual {
+		width: 100%;
+		max-width: 500px;
+		order: 0;
+	}
+
+	& .hero-content {
+		max-width: none;
+		gap: 0;
+	}
+
+	& .gikou-kanji {
+		font: 600 clamp(16px, 1.4vw, 21px)/1.4 "Hiragino Sans", var(--font-body);
+		letter-spacing: .34em;
+		color: var(--color-brand);
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 15px;
+	}
+
+	& .gikou-kanji::before {
+		content: "";
+		width: 42px;
+		height: 2px;
+		background: var(--color-accent);
+	}
+
+	& .gikou-home .hero-headline {
+		font-family: var(--font-heading);
+		font-size: clamp(62px, 7.2vw, 108px);
+		letter-spacing: .09em;
+		font-weight: 600;
+		line-height: 1.08;
+		color: var(--color-text);
+		background: none;
+		-webkit-text-fill-color: currentColor;
+		overflow-wrap: anywhere;
+	}
+
+	& .hero-subheadline {
+		margin-top: 24px;
+		font-size: clamp(16px, 1.38vw, 20px);
+		letter-spacing: .035em;
+		line-height: 1.95;
+		text-wrap: balance;
+	}
+
+	& .hero-actions { margin-top: 40px; }
+
+	& .btn-primary {
+		padding: 15px 26px;
+		border-radius: 4px;
+		gap: 30px;
+		background: var(--color-brand);
+		letter-spacing: .06em;
+	}
+
+	& .btn-primary::after {
+		content: "";
+		width: 24px;
+		height: 10px;
+		background: currentColor;
+		clip-path: polygon(0 45%, 87% 45%, 69% 0, 78% 0, 100% 55%, 100% 60%, 0 60%);
+	}
+
+	& .btn-primary:hover { background: var(--color-brand-strong); box-shadow: none; }
+	& a:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 5px; }
+
+	& .site-footer {
+		border-top: 3px solid #ba7760;
+		color: var(--color-brand);
+	}
+
+	& .footer-content {
+		grid-template-columns: auto 1fr;
+		padding-block: 29px;
+		align-items: center;
+		gap: 22px;
+	}
+
+	& .footer-logo:not(:has(img)) { width: 112px; }
+	& .footer-links { justify-content: flex-end; gap: 14px 32px; }
+	& .footer-links a, & .footer-powered a { color: var(--color-brand); }
+	& .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+	& .footer-bottom {
+		padding-block: 16px;
+		justify-content: space-between;
+		font-size: 13px;
+	}
+
+	@media (max-width: 760px) {
+		& .nav { min-height: 68px; padding-block: 10px; gap: 10px; }
+		& .nav-links { gap: 14px; }
+		& .nav-links a { font-size: 12px; letter-spacing: 0; }
+		& .site-logo:not(:has(img)) { width: clamp(80px, 24vw, 108px); }
+		& .hero:not(.hero-centered) {
+			grid-template-columns: minmax(0, 1fr);
+			text-align: center;
+			padding-block: 22px 50px;
+			gap: 12px;
+		}
+		& .hero-visual { order: -1; width: min(76vw, 320px); }
+		& .gikou-kanji { justify-content: center; gap: 12px; margin-bottom: 9px; }
+		& .gikou-kanji::before, & .gikou-kanji::after {
+			content: "";
+			width: 24px;
+			height: 1px;
+			background: var(--color-accent);
+		}
+		& .gikou-home .hero-headline { font-size: clamp(44px, 13vw, 68px); padding-left: .09em; }
+		& .hero-subheadline { margin-top: 14px; font-size: 16px; line-height: 1.8; }
+		& .hero-actions { justify-content: center; margin-top: 26px; }
+		& .footer-content { grid-template-columns: 1fr; padding-block: 24px; gap: 14px; }
+		& .footer-links { justify-content: flex-start; gap: 8px 16px; }
+		& .footer-links a { font-size: 12px; }
+		& .footer-bottom { font-size: 11px; }
+	}
+
+	@media (forced-colors: active) {
+		& .site-logo:not(:has(img)), & .footer-logo:not(:has(img)) {
+			-webkit-text-fill-color: currentColor;
+			color: LinkText;
+			background: none;
+		}
+	}
 }

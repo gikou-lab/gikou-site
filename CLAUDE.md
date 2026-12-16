@@ -1,5 +1,9 @@
 # gikou-site — GIKOU のホームページ
 
+## サイト・名刺を編集する前に
+
+ホームページ、ロゴ、名刺の作業では、最初に [デザイン仕様書](design/README.md) を読む。名刺は [名刺の仕様と編集手順](design/business-card/README.md)、ロゴは [素材一覧](design/brand/README.md) も確認する。書体・色・寸法を変更したら対応する仕様書を同時に更新する。個人情報入りの名刺は `design/business-card/private/` に保管し、GitとWeb配信の対象から外す。
+
 gikou.dev のホームページ。EmDash を Cloudflare Workers で動かす。pstack（`pstack-claude`）を使う最初の実験でもある。
 
 工程の正本は `gikou-lab/keiji`：
@@ -54,5 +58,5 @@ Cloudflare・EmDash の手順（初回の deploy・MCP・毎日の編集・課�
 
 ## 見た目
 
-- 色・文字・ラベルは `gikou-lab/gikou-marketing` の `press/src/styles/tokens.css`（見本は `press/design/index.html`）と `gikou-folio` の `tokens.css` から取る
+- 配色と書体は [共通デザイン仕様書](design/README.md) と `src/styles/theme.css` を参照する。サイトの本文はEmDashで管理する。
 - 自分のアドレスを書き込まない。リンクや画像の場所は設定の 1 か所で持つ

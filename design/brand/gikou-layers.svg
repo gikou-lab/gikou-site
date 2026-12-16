@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="320" height="290" viewBox="0 0 320 290">
+  <title>GIKOU 技巧</title>
+  <g id="gikou-rim" inkscape:groupmode="layer" inkscape:label="六角枠" transform="translate(160 145) scale(0.9254385964912281)">
+    <path fill="#A36355" fill-rule="evenodd" d="M0 -114L99 -57V57L0 114L-99 57V-57Z M0 -92L-80 -46V46L0 92L80 46V-46Z" />
+  </g>
+  <g id="gikou-inner-g" inkscape:groupmode="layer" inkscape:label="内側 G" transform="translate(160 145) scale(0.9254385964912281)">
+    <path fill="#BA7760" fill-rule="evenodd" d="M-69 -39L0 -79L52 -49L33 -38L0 -57L-50 -28V27L-10 51V13L-34 0L-16 -11L9 3V77L-69 33Z" />
+  </g>
+  <g id="gikou-inner-k" inkscape:groupmode="layer" inkscape:label="内側 K" transform="translate(160 145) scale(0.9254385964912281)">
+    <path fill="#A36355" fill-rule="evenodd" d="M20 -19L38 -29V1L68 -17V5L45 19L68 32L49 44L38 37V52L20 63Z" />
+  </g>
+  <g id="gikou-wordmark" inkscape:groupmode="layer" inkscape:label="GIKOU">
+    <g transform="translate(0 0)">
+      <g transform="translate(42.0 132.0) skewX(0)">
+        <path d="M48.627717795 7.8C44.525379462500005 2.6 35.5202465375 0 25.014258125 0C9.605475120000001 0 0 4.732 0 13.0C0 21.32 10.005703250000002 26 25.014258125 26Q41.423611455 26 50.02851625 20.02V11.83H25.61460032V17.112000000000002H38.69793125Q34.5196762125 19.05 25.014258125 19.05C15.708954102500002 19.05 8.2705 18.46 8.2705 13.0C8.2705 7.409999999999999 16.35932481375 6.95 25.014258125 6.95Q38.02167235 6.95 37.77152976875 8.918000000000001Z" fill="#E6B99E" fill-rule="evenodd" transform="translate(0 0)" />
+        <path d="M0 0H7.714500000000001V26H0Z" fill="#E6B99E" fill-rule="evenodd" transform="translate(58.52851625 0)" />
+        <path d="M0 0H7.714500000000001V11.44L29.715967225000007 0H44.68566500000001L21.761918855000005 10.815999999999999L44.68566500000001 26H30.833108850000002L12.869471520000001 14.352L7.714500000000001 18.928V26H0Z" fill="#E6B99E" fill-rule="evenodd" transform="translate(74.74301625 0)" />
+        <path d="M0 13.0a26.1071140625 13.0 0 1 1 52.214228125 0a26.1071140625 13.0 0 1 1 -52.214228125 0ZM8.2705 13.0a17.836614062499997 6.05 0 1 1 35.673228124999994 0a17.836614062499997 6.05 0 1 1 -35.673228124999994 0Z" fill="#E6B99E" fill-rule="evenodd" transform="translate(127.92868125000001 0)" />
+        <path d="M0 0H8.2705V13.312000000000001C8.2705 19.24 13.259985375000003 19.05 23.678545312500002 19.05S39.08659062500001 19.24 39.08659062500001 13.312000000000001V0H47.357090625000005V13.780000000000001C47.357090625000005 22.36 38.169815043750006 26 23.678545312500002 26S0 22.36 0 13.780000000000001Z" fill="#E6B99E" fill-rule="evenodd" transform="translate(188.642909375 0)" />
+      </g>
+    </g>
+  </g>
+</svg>
