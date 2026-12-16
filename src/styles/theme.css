@@ -150,23 +150,6 @@ body:has(> .site-header) {
 		gap: 0;
 	}
 
-	& .gikou-kanji {
-		font: 600 clamp(16px, 1.4vw, 21px)/1.4 "Hiragino Sans", var(--font-body);
-		letter-spacing: .34em;
-		color: var(--color-brand);
-		display: flex;
-		align-items: center;
-		gap: 16px;
-		margin-bottom: 15px;
-	}
-
-	& .gikou-kanji::before {
-		content: "";
-		width: 42px;
-		height: 2px;
-		background: var(--color-accent);
-	}
-
 	& .gikou-home .hero-headline {
 		font-family: var(--font-heading);
 		font-size: clamp(62px, 7.2vw, 108px);
@@ -243,13 +226,6 @@ body:has(> .site-header) {
 			gap: 12px;
 		}
 		& .hero-visual { order: -1; width: min(76vw, 320px); }
-		& .gikou-kanji { justify-content: center; gap: 12px; margin-bottom: 9px; }
-		& .gikou-kanji::before, & .gikou-kanji::after {
-			content: "";
-			width: 24px;
-			height: 1px;
-			background: var(--color-accent);
-		}
 		& .gikou-home .hero-headline { font-size: clamp(44px, 13vw, 68px); padding-left: .09em; }
 		& .hero-subheadline { margin-top: 14px; font-size: 16px; line-height: 1.8; }
 		& .hero-actions { justify-content: center; margin-top: 26px; }

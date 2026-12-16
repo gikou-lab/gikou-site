@@ -25,7 +25,6 @@ const secondaryCta =
 	class:list={["hero", { "gikou-home": isHome, "hero-centered": centered, "hero-with-image": !!image }]}
 >
 	<div class="hero-content">
-		{isHome && headline === "GIKOU" && <span class="gikou-kanji" lang="ja">技巧</span>}
 		<h1 class="hero-headline">{headline}</h1>
 		{subheadline && <p class="hero-subheadline">{subheadline}</p>}
 		{(primaryCta || secondaryCta) && (
