@@ -33,6 +33,11 @@ overrides:
   # admin はこの指定をどこでも使っていない（既定は false）ので届かない。
   # check の pnpm audit --prod --audit-level high が落ちるので上げる（2026-12-05）
   "dompurify@<3.5.0": "^3.5.0"
+  # parse5 の低いサロゲートの組み違いによる停止（GHSA-wp8c-jm64-5g84・high・8.1.1 で直った）。
+  # @emdash-cms/gutenberg-to-portable-text が 1.8.0 でも ^7.2.1 で 7.3.0 を引いている。
+  # 使うのは parseFragment と serialize だけで、8 でも同じ形。
+  # check の pnpm audit --prod --audit-level high が落ちるので上げる（2026-12-23）
+  "parse5@>=7 <8.1.1": "^8.1.1"
   "undici@>=7 <7.30.1": "^7.30.1"
   "hono@<4.13.16": "^4.13.16"
   "@hono/node-server@>=2 <2.1.6": "^2.1.6"
