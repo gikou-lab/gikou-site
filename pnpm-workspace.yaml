@@ -46,16 +46,16 @@ overrides:
   # sharp が 7.8.5、@babel/core が 6.3.1 を引いている。親が直った版を引いたら消す（2026-12-23）
   "semver@>=7 <7.8.6": "^7.8.6"
   "semver@>=6 <6.3.2": "^6.3.2"
-  # domutils の 6 件（GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr は high・ほか moderate 4。4.0.3 以上で直った。
+  # domutils の 6 件（GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr は high・ほか moderate 4。4.1.0 以上で直った。
   # 3.x に直った版は無い）。svgo 4.1.0 → css-select 6 が 3.2.2、emdash → htmlparser2 8 と
   # sanitize-html → htmlparser2 12 が 3.2.2／4.0.2 を引いている。svgo は css-select に自分の adapter を渡し、
   # emdash は htmlparser2 の Parser だけを使うので、domutils の木の形（domhandler 6）には触れない。
-  # svgo と emdash が 4.0.3 以上を引く版を出したら、この行を消す（2026-12-24）
+  # svgo と emdash が 4.1.0 以上を引く版を出したら、この行を消す（2026-12-23）
   "domutils@<4.0.3": "^4.1.2"
-  # sanitize-html の GHSA-8g6g-w2rq-xcmc（moderate・2.18.2 で直った）。emdash の ^2.17.1 の中で上げる（2026-12-24）
+  # sanitize-html の GHSA-8g6g-w2rq-xcmc（moderate・2.18.2 で直った）。emdash の ^2.17.1 の中で上げる（2026-12-23）
   "sanitize-html@<2.18.2": "^2.18.2"
   "undici@>=7 <7.30.1": "^7.30.1"
-  # hono の GHSA-fchq-xxfc-3c5m（low・4.13.26 で直った）。@hono/node-server が 4.13.19 を引いていた（2026-12-24）
+  # hono の GHSA-fchq-xxfc-3c5m（low・4.13.26 で直った）。@hono/node-server が 4.13.19 を引いていた（2026-12-23）
   "hono@<4.13.26": "^4.13.26"
   "@hono/node-server@>=2 <2.1.6": "^2.1.6"
 
