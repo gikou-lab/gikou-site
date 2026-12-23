@@ -11,6 +11,19 @@
 	"preview_urls": false,
 	// 公開の名前は apex の gikou.dev だけ。DNS の行は deploy のときに Cloudflare が作る
 	"routes": [{ "pattern": "gikou.dev", "custom_domain": true }],
+	// ログは失敗を見る分だけ残す（Workers Logs は Free で 1 日 500 MB・7 日で消える）。
+	// 要求ごとの自動の記録（invocation_logs）とトレースは切る：URL・User-Agent・市の名が残るため。
+	// URL の ? の後ろもログとトレースから消す。console の行とエラーは残る（Issues が束ねる）。
+	// Issues は wrangler 4.134.0 から。設定に書かないと、次の deploy で切れる。
+	// 出どころ：https://developers.cloudflare.com/workers/wrangler/configuration/ ・
+	// https://developers.cloudflare.com/workers/observability/issues/ （2026-12-23 に読んだ）
+	"observability": {
+		"enabled": true,
+		"redact_query_string": true,
+		"logs": { "invocation_logs": false },
+		"traces": { "enabled": false },
+		"issues": { "enabled": true },
+	},
 	"vars": {
 		"EMDASH_SITE_URL": "https://gikou.dev",
 	},
