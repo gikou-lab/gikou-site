@@ -56,6 +56,9 @@ export default defineConfig({
 			objectCache: kvCache({ binding: "CACHE" }),
 			// 公開面に編集者用のフローティングのツールバーを出さない。文面は MCP で入れ、確認はプレビュー URL でやる
 			toolbar: false,
+			// 404 になった要求の道・参照元・ブラウザを D1 に書かない（1.8.0 から。プライバシーの方針で、
+			// 閲覧した方の情報を当社の側に残さないため。書かないので D1 の書き込みも減る）
+			notFoundLog: false,
 			// 本番の Worker は表を作らない。無料プランの CPU 10 ms で途中で止まり、移行の鍵が残るため。
 			// 本番の表は deploy の前に `emdash migrate` で作る。CI と手元のプレビューは空の D1 から立てるので auto にする
 			migrations: {
