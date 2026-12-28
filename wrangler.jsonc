@@ -13,16 +13,17 @@
 	"routes": [{ "pattern": "gikou.dev", "custom_domain": true }],
 	// ログは失敗を見る分だけ残す（Workers Logs は Free で 1 日 500 MB・7 日で消える）。
 	// 要求ごとの自動の記録（invocation_logs）とトレースは切る：URL・User-Agent・市の名が残るため。
-	// URL の ? の後ろもログとトレースから消す。console の行とエラーは残る（Issues が束ねる）。
-	// Issues は wrangler 4.134.0 から。設定に書かないと、次の deploy で切れる。
+	// URL の ? の後ろもログとトレースから消す。console の行は残る。
+	// Issues は切る：無い道を試す要求まで束ね、要求の道・閲覧した側の道具の名（User-Agent）・国が残るため。
+	// 起きた事の中身は 7 日で消え、issue の一覧は残る。画面で入れても、次の deploy でここの値に戻る。
 	// 出どころ：https://developers.cloudflare.com/workers/wrangler/configuration/ ・
-	// https://developers.cloudflare.com/workers/observability/issues/ （2026-12-23 に読んだ）
+	// https://developers.cloudflare.com/workers/observability/issues/investigate/ （2026-12-29 に読んだ）
 	"observability": {
 		"enabled": true,
 		"redact_query_string": true,
 		"logs": { "invocation_logs": false },
 		"traces": { "enabled": false },
-		"issues": { "enabled": true },
+		"issues": { "enabled": false },
 	},
 	"vars": {
 		"EMDASH_SITE_URL": "https://gikou.dev",
