@@ -23,9 +23,15 @@ overrides:
   # （V8 の隔離環境）で動き、子プロセスを起こす口が無く、Windows でもないので届かないが、
   # check の pnpm audit --prod --audit-level high が落ちるので上げる（2026-12-02）
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
-  # ws の pong の応答による記憶の食い潰し（GHSA-37g9-w4hg-h9qr・high）。
-  # miniflare・wrangler・@libsql が 8.21.0／8.22.0 を引いている。同上（2026-12-02）
-  "ws@>=8 <8.23.0": "^8.23.0"
+  # ws のサービス停止の 5 件（GHSA-37g9-w4hg-h9qr・GHSA-rx28-c24h-x234・GHSA-w7p6-25gg-jppr・
+  # GHSA-8862-65x6-997w・GHSA-25qv-j4h4-x525・high・8.23.4 で全部直っている）。
+  # miniflare・@cloudflare/vite-plugin・@libsql・emdash が引いている。
+  # check の pnpm audit --prod --audit-level high が落ちるので上げる（2026-12-31）
+  "ws@>=8 <8.23.4": "^8.23.4"
+  # js-yaml の資源の食い潰し（GHSA-2xrw-5p2q-h55j・high・4.3.3 で直った）。
+  # @astrojs/react → @astrojs/internal-helpers が 4.3.2 を引いている。
+  # 親が 4.3.3 以上を引く版を出したら、この行を消す（2026-12-31）
+  "js-yaml@>=4 <4.3.3": "^4.3.3"
   # DOMPurify の SAFE_FOR_TEMPLATES の抜け（GHSA-hrxw-jjj6-2g2j・high と
   # GHSA-qm7q-q8h9-jg8q・moderate。どちらも 3.5.0 で直っている）。@emdash-cms/admin が
   # ^3.3.2 で 3.4.17 を引いている。管理画面の束に入り Cloudflare Access の内側で動くが、
